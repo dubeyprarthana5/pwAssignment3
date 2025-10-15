@@ -1,0 +1,402 @@
+Assignment Code: FSD-AG-003 
+HTML & CSS | Assignment
+
+___________________________________________________________________________________________________________________________________________
+
+
+Question 1 : Create a layout with three boxes side by side using Flexbox. The first box 
+should have twice the width of the other two. Provide the HTML and CSS code 
+snippets
+-----------------------------------------------------------------------------------------
+#ANSWER:-
+
+Here are the HTML and CSS snippets to create three side-by-side boxes using Flexbox,
+ where the first box is twice the width of the other two.
+
+ -----------------------------------------------------------------------------------------
+
+HTML Snippet:
+This code sets up a div as the flex container and three child divs as the flex items (boxes).
+
+<div class="flex-container">
+  <div class="box box-double">Box 1 (2x Width)</div>
+  <div class="box">Box 2</div>
+  <div class="box">Box 3</div>
+</div>
+---------------------------------------------------------------------------------------------
+
+CSS Snippet:
+-> The CSS uses the display: flex; property on the container. The key to the varying width is the
+ flex property on the individual boxes:
+
+-> The container sets the stage with display: flex;.
+
+-> The box class gives a base style and sets a flex-grow value of 1. This means the second and 
+third boxes will each take up one share of the available space.
+
+-> The .box-double class sets a flex-grow value of 2. This means the first box will take up two shares
+ of the available space, making it twice as wide as the others.
+
+-------------------------------------------------------------------------------------------------------
+
+ .flex-container {
+  /* 1. Establish the container as a flex context */
+  display: flex;
+  /* Optional: Set a total width for the container */
+  width: 900px;
+  /* Optional: Center the container on the page */
+  margin: 0 auto;
+  border: 2px solid #333;
+}
+
+.box {
+  /* 2. Base style for all boxes */
+  padding: 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  border-right: 1px solid #000; /* Separator */
+  
+  /* 3. The magic property: flex-grow is 1 for standard boxes */
+  /* This means they take up 1 share of the remaining space */
+  flex: 1; /* Shorthand for flex-grow: 1; flex-shrink: 1; flex-basis: 0; */
+  background-color: #007bff; /* Blue */
+}
+
+/* Remove the border from the last box */
+.box:last-child {
+  border-right: none;
+}
+
+.box-double {
+  /* 4. The main requirement: Set flex-grow to 2 for the first box */
+  /* This means it takes up 2 shares of the remaining space (2x the others) */
+  flex: 2; /* Shorthand for flex-grow: 2; flex-shrink: 1; flex-basis: 0; */
+  background-color: #28a745; /* Green to distinguish it */
+}
+
+
+
+______________________________________________________________________________________________________________________________________________________________________________________________________
+
+Question 2: Using CSS Grid, create a 2x2 grid layout where the first row spans two 
+columns, and the second row has two equal columns. Provide the HTML and CSS code 
+snippets.
+---------------------------------------------------------------------------------------------------------------------
+#AMSWER:-
+The layout is achieved using CSS Grid by defining two equal columns and then making the first item span both columns.
+
+HTML Snippet
+
+<div class="grid-container">
+  <div class="grid-item item-span">Header Spanning Two Columns</div>
+  <div class="grid-item">Box 2</div>
+  <div class="grid-item">Box 3</div>
+</div>
+
+---------------------------------------------------------------------------------------------------------------------
+CSS Snippet
+.grid-container {
+  /* 1. Establish grid and define 2 equal columns */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.item-span {
+  /* 2. Make the first item span both columns */
+  grid-column: 1 / span 2; 
+  background-color: #28a745;
+  padding: 20px;
+  color: white;
+  text-align: center;
+}
+
+.grid-item {
+  /* Base styles for all boxes */
+  background-color: #007bff;
+  padding: 20px;
+  color: white;
+  text-align: center;
+}
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Question 3: Write a media query that changes the background color of the body to light 
+grey when the screen width is less than 600px.
+
+-----------------------------------------------------------------------------------------------------------------------
+
+#ANSWER:-
+
+/*
+ * Media Query to change the body background color 
+ * when the screen width is 600px or less.
+ */
+@media (max-width: 600px) {
+  /* This rule applies only when the condition is met */
+  body {
+    background-color: lightgray;
+  }
+}
+
+/* Optional: Default style for larger screens (over 600px) */
+body {
+  background-color: white;
+  transition: background-color 0.3s ease; /* Add smooth transition for visual effect */
+}
+
+
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Question 4: Create a button that changes its background color to blue and scales up 
+slightly when hovered over, using CSS transitions. Provide the HTML and CSS code 
+snippets.
+------------------------------------------------------------------------------------------------------------
+
+#ANSWER:-
+Here are the HTML and CSS snippets to create a button that changes color
+ and scales up on hover, using CSS transitions for a smooth effect.
+------------------------------------------------------------------------------------------------------------------------
+HTML Snippet
+
+HTML
+<button class="styled-button">Hover Me!</button>
+---------------------------------------------------------------------------------------------------------------------------------
+CSS Snippet
+
+CSS
+.styled-button {
+  /* Initial Styles */
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #ff5733; /* Initial Color: Reddish-Orange */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  /* 1. Define the properties to transition and the duration/timing */
+  /* We transition background-color and transform */
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.styled-button:hover {
+  /* 2. Styles applied on hover */
+  background-color: #007bff; /* Hover Color: Blue */
+  
+  /* 3. Scale up the button slightly */
+  transform: scale(1.05); /* Scales button up by 5% */
+}
+
+_____________________________________________________________________________________________________________________________________________________________________________________
+
+
+Question 5: Use the ::before pseudo-element to add a decorative icon before each list 
+item in an unordered list with the class name ‘decorated-list’. Provide the HTML and 
+CSS code snippets.
+
+------------------------------------------------------------------------------------------------
+
+#ANSWER:You can use the ::before pseudo-element combined with the content property to insert
+ a decorative icon before each list item.
+ ----------------------------------------------------------------------------------------------
+
+HTML Snippet
+
+
+HTML
+
+<ul class="decorated-list">
+  <li>First item</li>
+  <li>Second item</li>
+  <li>Third item</li>
+</ul>
+------------------------------------------------------------------------------------------------------------
+
+CSS Snippet
+
+
+CSS
+
+.decorated-list {
+  /* 1. Remove the default bullet points */
+  list-style: none;
+  padding-left: 0; /* Important to align content */
+}
+
+.decorated-list li {
+  /* Gives space for the icon */
+  padding-left: 20px;
+  position: relative; /* Essential for positioning the ::before element */
+  margin-bottom: 8px;
+  font-family: Arial, sans-serif;
+}
+
+.decorated-list li::before {
+  /* 2. Insert the icon using the 'content' property */
+  content: "⭐"; /* Unicode or text for the icon */
+  
+  /* 3. Position the icon */
+  position: absolute;
+  left: 0; /* Align it to the left edge of the LI */
+  top: 2px;
+  font-size: 14px;
+  color: gold;
+}
+
+____________________________________________________________________________________________________________________________________
+
+
+
+Question 6: Create a simple animation that moves a square box from left to right 
+infinitely. Provide the HTML and CSS code snippets. 
+
+-------------------------------------------------------------------------------------
+
+#ANSWER:-
+we can create an infinite left-to-right animation using CSS Keyframes.
+
+HTML Snippet
+
+
+HTML
+
+<div class="moving-box"></div>
+
+----------------------------------------------
+CSS Snippet
+
+
+CSS
+
+/* 1. Define the Keyframes animation */
+@keyframes slide {
+  0% {
+    left: 0; /* Start position: Left edge */
+  }
+  100% {
+    left: calc(100% - 100px); /* End position: Right edge (accounting for box width) */
+  }
+}
+
+.moving-box {
+  /* Box Styles */
+  width: 100px;
+  height: 100px;
+  background-color: #ff5733;
+  position: absolute; /* Essential for 'left' property to work */
+
+  /* 2. Apply the animation */
+  animation-name: slide;
+  animation-duration: 3s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite; /* Makes it loop forever */
+  animation-direction: alternate; /* Makes it go back and forth smoothly */
+}
+
+____________________________________________________________________________________________________________________________________
+
+
+Question 7: Explain the difference between position: absolute; and position: fixed; 
+in CSS.
+-----------------------------------------------------------------------------------------------------
+
+#ANSWER:-
+The core difference lies in their reference point for positioning and their behavior when the
+ user scrolls.
+
+-> Position: absolute;
+
+Reference Point: The element is positioned relative to its nearest positioned ancestor
+ (any ancestor with position set to relative, absolute, fixed, or sticky). If no such 
+ ancestor exists, it's positioned relative to the initial containing block (usually the <html> element).
+
+Scrolling Behavior: The element moves with the page content when the user scrolls.
+-------------------------------------------------------------------------------------------------------------
+-> Position: fixed;
+
+Reference Point: The element is positioned relative to the browser viewport
+ (the visible part of the screen).
+
+Scrolling Behavior: The element stays in the exact same spot on the screen, even when
+ the user scrolls the page. This is commonly used for navigation bars, persistent headers,
+  or "Back to Top" buttons.
+
+____________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+Question 8: Create a layered layout where a semi-transparent overlay covers an image 
+using z-index. Provide the HTML and CSS code snippets.
+
+-----------------------------------------------------------------------------------------
+
+#ANSWER:-
+
+A layered layout is created by using position: relative; on the container and position: absolute; 
+on the child elements. The z-index property controls which element appears on top.
+
+---------------------------------------------------------------------------------------------------
+
+HTML Snippet
+
+HTML
+
+<div class="layered-container">
+  <img src="placeholder.jpg" alt="A background image" class="background-image">
+  <div class="overlay">
+    <p>Semi-Transparent Overlay</p>
+  </div>
+</div>
+---------------------------------------------------------------------------------------------------------
+
+CSS Snippet
+
+
+CSS
+
+.layered-container {
+  /* 1. Establish a positioning context for the children */
+  position: relative;
+  width: 400px;
+  height: 250px;
+}
+
+.background-image {
+  /* 2. Base layer */
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* z-index is implicitly 0 or auto */
+}
+
+.overlay {
+  /* 3. Positioning the overlay exactly over the image */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* 4. Create transparency and content styles */
+  background-color: rgba(0, 0, 0, 0.5); /* Black with 50% opacity */
+  color: white;
+  display: flex; /* Centers text */
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  
+  /* 5. The key: Ensure it stacks above the image */
+  z-index: 10; 
+}
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+
+
+
+
+
